@@ -28,7 +28,7 @@
         <strong>Your Library</strong>
     </header>
 
-    <div id="layout" class="d-flex-min-vh-100">
+    <div id="layout" class="d-flex min-vh-100">
 
         <!--Left Sidebar-->
         <nav id="sidebar" class="off-canvas-lg offcanvas-start sidebar p-3 bg-body-tertiary" tabindex="-1" aria-label="Main navigation" style="width: 240px; flex-shrink: 0">
@@ -67,9 +67,24 @@
                     <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
                     <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
                  </div>
-
             </div>
         </nav>
+
+        <!--Main Content-->
+
+        <main id="main" class="flex-grow-1 p-4 bg-dark">
+            <h1 class="h3 fw-bold mb-3">Your Library</h1>
+            
+            <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-2 mb-4">
+                <div class="d-flex gap-4 small fw-semibold">
+                    <a href="#" class="text-white text-decoration-none link-offset-3">All</a>
+                    <a href="#" class="text-secondary text-decoration-none">Playlists</a>
+                    <a href="#" class="text-secondary text-decoration-none">Artists</a>
+                    <a href="#" class="text-secondary text-decoration-none">Albums</a>
+                </div>
+            </div>
+        </main>
+
     </div>
 </body>
 </html>

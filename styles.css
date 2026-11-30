@@ -1,0 +1,12 @@
+.logo svg {
+    fill: #ff00ff;
+    stroke: #00ff00;
+    stroke-width: 1.5;
+    transform: skew(-25deg) rotate(12deg) scaleX(1.8);
+}
+
+.logo a:hover svg,
+.logo a:focus-visible svg {
+    fill: #1db954;
+    transform: scale(1.1);
+}

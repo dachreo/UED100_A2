@@ -1,12 +1,20 @@
+:root, [data-bs-theme="dark"]
+
+
+
+
 .logo svg {
-    fill: #ff00ff;
-    stroke: #00ff00;
-    stroke-width: 1.5;
-    transform: skew(-25deg) rotate(12deg) scaleX(1.8);
+    fill: #00ff00;
+    stroke: none;
+    transition: fill .2s, transform .2s
 }
 
 .logo a:hover svg,
 .logo a:focus-visible svg {
     fill: #1db954;
     transform: scale(1.1);
+}
+
+#sidebar {
+    background-color: #121212 !important;
 }

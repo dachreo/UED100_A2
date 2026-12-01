@@ -68,3 +68,32 @@ h1, h2, h3, .fw-bold {
   border-right: 1px solid #282828;
   padding-bottom: 8rem !important;
 }
+@media (min-width: 992px) {
+    #sidebar {
+        width: 240px;
+        flex-shrink: 0;
+    }
+}
+
+#sidebar .nav-link {
+    color: var(--sp-text-muted);
+    transition: color 0.15s ease;
+}
+
+#sidebar .nav-link:hover,
+#sidebar .nav-link.active {
+    color: #ffffff !important;
+}
+
+#sidebar .btn-dark {
+    background: transparent;
+    border: none;
+    color: var(--sp-text-muted);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.25rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}

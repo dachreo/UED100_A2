@@ -1,5 +1,53 @@
-:root, [data-bs-theme="dark"]
+:root, [data-bs-theme="dark"] {
+    --bs-body-font-family: 'Plus Jakarta Sans', sans-serif;
+    --bs-body-bg: #000000;
+    --bs-body-color: #ffffff;
 
+    /* Custom Spotify Palette */
+
+    --sp-black: #000000;
+    --sp-sidebar: #121212;
+    --sp-main: #181818;
+    --sp-card: #242424;
+    --sp-card-hover: #2a2a2a;
+    --sp-green: #1db954;
+    --sp-text-muted: #b3b3b3;
+}
+
+body {
+    background-color: var(--sp-black);
+    color: var(--bs-body-color);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .fw-bold {
+    letter-spacing: -0.02em;
+}
+
+/* Accessibility Skip Link */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 2000;
+    background-color: var(--sp-green);
+    color: #000000;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 50rem;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+#main {
+    background: linear-gradient(180deg, #222222 0%, var(--sp-main) 220px);
+    padding-bottom: 8rem !important;
+}
 
 
 
@@ -16,5 +64,7 @@
 }
 
 #sidebar {
-    background-color: #121212 !important;
+  background-color: var(--sp-sidebar)  !important; /*This is to bypass Bootstrap's default color. */
+  border-right: 1px solid #282828;
+  padding-bottom: 8rem !important;
 }

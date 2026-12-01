@@ -111,6 +111,7 @@
                 </div>
             </section>
 
+            <!-- Section 2: Recently Played (The Six Squares)-->
             <section class="mb-4" data-category="albums">
                 <h2 class="h6 fw-semibold mb-3 d-flex align-items-center gap-2">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -140,8 +141,43 @@
                 </div>
             </section>
 
+            <!-- Section 3: Your Artists (The 6 circles)-->
+            <section data-category="artists">
+                <h2 class="h6 fw-semibold mb-3">Your Artists</h2>
+                <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3">
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                     <div class="col">
+                        <div class="ratio ratio-1x1 bg-secondary rounded-circle"></div>
+                     </div>
+                </div>
+               
+            </section>
         </main>
 
     </div>
+
+     <!-- Now Playing Bar Spotify's embed is hidden below and driven by these buttons-->
+
+     <div id="nowPlayingBar" class="now-playing d-none" role="rejion" aria-label="Now playing">
+        <div class="np-info">
+            <span id="npTitle" class="fw-bold d-block text-truncate">BLUE</span>
+            <small id="npArtist" class="d-bloc text-truncate">raph</small>
+            <small class="np-credit d-block">Playback by Spotify</small>
+        </div>
+     </div>
 </body>
 </html>

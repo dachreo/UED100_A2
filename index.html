@@ -182,13 +182,52 @@
         <div class="np-center">
             <div class="np-controls">
                 <button id="shuffleBtn" class="np-btn" aria-label="Shuffle" aria-pressed="false"><i class="bi bi-shuffle"></i></button>
-                <button id="shuffleBtn" class="np-btn" aria-label="Shuffle" aria-pressed="false"><i class="bi bi-shuffle"></i></button>
-                <button id="shuffleBtn" class="np-btn" aria-label="Shuffle" aria-pressed="false"><i class="bi bi-shuffle"></i></button>
-                <button id="shuffleBtn" class="np-btn" aria-label="Shuffle" aria-pressed="false"><i class="bi bi-shuffle"></i></button>
-                <button id="shuffleBtn" class="np-btn" aria-label="Shuffle" aria-pressed="false"><i class="bi bi-shuffle"></i>
-                </button>
+                <button id="prevBtn" class="np-btn" aria-label="Previous"><i class="bi bi-start-fill"></i></button>
+                <button id="playPauseBtn" class="np-play" aria-label="Play"><i class="bi bi-play-fill"></i></button>
+                <button id="nextBtn" class="np-btn" aria-label="Next"><i class="bi bi-skip-end-fill"></i></button>
+                <button id="repeatBtn" class="np-btn" aria-label="Repeat" aria-pressed="false"><i class="bi bi-repeat"></i></button>
+            </div>
+
+            <div class="np-progress">
+                <span id="timeNow">0:00</span>
+                <input type="range" id="seekBar" min="0" max="100" value="0" step="1" aria-label="Seek">
+                <span id="timeTotal">0:00</span>
             </div>
         </div>
+
+        <button id="closePlayerBtn" class="np-btn np-close" aria-labelledby="Close player"><i class="bi bi-x-lg"></i></button>
      </div>
+
+     <!-- Spotify embed is created here by the iGrame API and kept off screen-->
+
+     <div class="embed-hidden" aria-hidden="true">
+        <div id="spotifyEmbed"></div>
+     </div>
+
+     <!-- Create Playlist Modal-->
+      <div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="createTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form action="" id="createPlaylistForm" class="modal-content" novalidate>
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="createTitle">Create playlist</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="playlistNameInput" class="form-label">Playlist name</label>
+                    <input type="text" id="playlistNameInput" class="form-control" required minlength="3" maxlength="40" autocomplete="off">
+                    <div class="invalid-feedback">Enter a name of 3 to 40 characters.</div>
+                </div>
+                <div class="modal-fotter">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Create playlist</button>
+                </div>
+            </form>
+        </div>
+      </div>
+
+      <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      <script src="script.js"></script>
+      <script src="https://open.spotify.com/embed/iframe-api/v1"></script>
 </body>
 </html>

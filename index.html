@@ -31,7 +31,7 @@
     <div id="layout" class="d-flex min-vh-100">
 
         <!--Left Sidebar-->
-        <nav id="sidebar" class="off-canvas-lg offcanvas-start sidebar p-3 bg-body-tertiary" tabindex="-1" aria-label="Main navigation" style="width: 240px; flex-shrink: 0">
+        <nav id="sidebar" class="offcanvas-lg offcanvas-start sidebar p-3 bg-body-tertiary" tabindex="-1" aria-label="Main navigation" style="width: 240px; flex-shrink: 0">
             <div class="offcanvas-header d-lg-none">
                 <button class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close menu"></button>
             </div>
@@ -57,12 +57,12 @@
                 <!--Library Header-->
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <span class="nav-heading fw-bold">Your Library</span>
-                    <button class="btn btn-sm btn-dark" dara-bs-toggle="modal" data-bs-target="#createModal" aria-label="Create playlist">+</button>
+                    <button class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#createModal" aria-label="Create playlist">+</button>
                 </div>
                 <p class="small text-secondary mb-3">Pinned Playlists</p>
 
                 <!-- 3 Stacked Pinned Squares or cards... for now.-->
-                 <div class="d-flex flex-column gap-3">
+                 <div id="sidebarPinnedList" class="d-flex flex-column gap-3">
                     <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
                     <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
                     <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
@@ -96,9 +96,9 @@
             </div>
 
             <!-- Section 1: Other Pinned Playlists (The Three Wide Rectangles)-->
-            <section class="mb-4" data-category="playlists">
-                <h2 class="h6 fw-semibold mb-3">Other Pinned Playlists</h2>
-                <div class="row g-3">
+            <section id="pinnedPlaylists" class="mb-4" data-category="playlists">
+                <h2 class="h6 fw-semibold mb-3">Pinned Playlists</h2>
+                <div id="mainPinnedList" class="row g-3">
                     <div class="col-12 col-md-4">
                         <div class="ratio ratio-16x9 bg-secondary rounded-1"></div>
                     </div>
@@ -119,7 +119,7 @@
                     </svg>
                     Recently Played
                 </h2>
-                <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g3">
+                <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3">
                     <div class="col">
                         <div class="ratio ratio-1x1 bg-secondary rounded-1"></div>
                     </div>
@@ -141,7 +141,16 @@
                 </div>
             </section>
 
-            <!-- Section 3: Your Artists (The 6 circles)-->
+            
+            <!-- Section 3: Playlists-->
+            <section id="playlists" class="mb-4">
+                <h2 class="h6 fw-semibold mb-3">Playlists</h2>
+                <div class="card bg-dark">
+
+                </div>
+            </section>
+
+            <!-- Section 4: Your Artists (The 6 circles)-->
             <section data-category="artists">
                 <h2 class="h6 fw-semibold mb-3">Your Artists</h2>
                 <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-3">
@@ -166,16 +175,18 @@
                 </div>
                
             </section>
+
+             
         </main>
 
     </div>
 
      <!-- Now Playing Bar Spotify's embed is hidden below and driven by these buttons-->
 
-     <div id="nowPlayingBar" class="now-playing d-none" role="rejion" aria-label="Now playing">
+     <div id="nowPlayingBar" class="now-playing d-none" role="region" aria-label="Now playing">
         <div class="np-info">
             <span id="npTitle" class="fw-bold d-block text-truncate">BLUE</span>
-            <small id="npArtist" class="d-bloc text-truncate">raph</small>
+            <small id="npArtist" class="d-block text-truncate">raph</small>
             <small class="np-credit d-block">Playback by Spotify</small>
         </div>
 
@@ -217,7 +228,7 @@
                     <input type="text" id="playlistNameInput" class="form-control" required minlength="3" maxlength="40" autocomplete="off">
                     <div class="invalid-feedback">Enter a name of 3 to 40 characters.</div>
                 </div>
-                <div class="modal-fotter">
+                <div class="modal-footer">
                     <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-success">Create playlist</button>
                 </div>

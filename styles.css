@@ -44,30 +44,39 @@ h1, h2, h3, .fw-bold {
     top: 1rem;
 }
 
+/* 4. Main Content */
+
 #main {
     background: linear-gradient(180deg, #222222 0%, var(--sp-main) 220px);
     padding-bottom: 8rem !important;
 }
 
-
-
-.logo svg {
-    fill: #00ff00;
-    stroke: none;
-    transition: fill .2s, transform .2s
+#main .border-bottom a {
+    transition: color 0.15s ease;
 }
 
-.logo a:hover svg,
-.logo a:focus-visible svg {
-    fill: #1db954;
-    transform: scale(1.1);
+/*Filter links (All, playlists, artists, abums) */
+
+#main .border-bottom a:hover {
+    color: #ffffff !important;
+}
+
+/* 5. Cards & hover effect */
+
+.media-card {
+    display: block;
+    border: 0;
+    padding: 0;
+    color: #fff;
 }
 
 #sidebar {
+  width: min(85vw, 320px);
   background-color: var(--sp-sidebar)  !important; /*This is to bypass Bootstrap's default color. */
   border-right: 1px solid #282828;
   padding-bottom: 8rem !important;
 }
+
 @media (min-width: 992px) {
     #sidebar {
         width: 240px;
@@ -96,4 +105,73 @@ h1, h2, h3, .fw-bold {
     align-items: center;
     font-size: 1.25rem;
     transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#sidebar .btn-dark:hover {
+    background-color: var(--sp-card);
+    color: #ffffff;
+}
+
+#sidebar .ratio, #main .ratio {
+    background-color: var(--sp-card) !important;
+    border-radius: 8px !important;
+    transition: background-color 0.2s ease, transform 0.2 ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Playlist name shown along the bottom of each title (fades dark so text stays readable) */
+.title-label {
+    display: flex;
+    align-items: flex-end;
+    padding: .75rem;
+    font-weight: 700;
+    font-size: .85rem;
+    text-align: left;
+    color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0) 55%);
+}
+
+.title-label.centered {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: none;
+}
+
+#sidebar .sidebar-title {
+    background-image: linear-gradient(135deg, #1db954, #191414);
+}
+
+/* Mobile Library Collapsible Pinned List */
+
+.text-spotify {
+    color: var(--sp-green);
+}
+
+.lib-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid #353;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo svg {
+    fill: #fcfcfc; 
+    transition: opacity .2s !important;
+    transition: fill .2s, transform .2s
+}
+
+.logo a:hover svg,
+.logo a:focus-visible svg {
+    fill: #fff;
+    transform: scale(1.1);
+    opacity: .7;
 }

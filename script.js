@@ -77,3 +77,18 @@ $("#sidebarPinnedLimitInput").on("input", function () {
 
     renderPinnedPlaylists();
 });
+
+// Toggle Sidebar Customisation Panel
+
+$("#customiseSidebarBtn").on("click", function () {
+
+    const panel = $("#sidebarCustomisePanel");
+
+    const isHidden = panel.prop("hidden");
+
+    panel.prop("hidden", !isHidden);
+
+    $(this).text(isHidden ? "Done" : "Customise");
+
+    $(this).attr("aria-expanded", String(isHidden));
+});

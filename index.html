@@ -61,11 +61,18 @@
                 </div>
                 <p class="small text-secondary mb-3">Pinned Playlists</p>
 
+                <button type="button" id="customiseSidebarBtn" class="btn btn-outline-light btn-sm" aria-expanded="false" aria-controls="sidebarCustomisePanel">
+                    Customise
+                </button>
+            
+            <div id="sidebarCustomisePanel" hidden>
                 <label for="sidebarPinnedLimitInput" class="form-label">
                     Sidebar Pinned Limit
                 </label>
 
                 <input type="number" id="sidebarPinnedLimitInput" class="form-control">
+
+            </div>
 
                 <!-- 3 Stacked Pinned Squares or cards... for now.-->
                  <div id="sidebarPinnedList" class="d-flex flex-column gap-3">

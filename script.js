@@ -23,7 +23,7 @@ const playlists = [
 
 // Sidbar Display Settings
 
-let sidebarPinnedLimit = 5;
+let sidebarPinnedLimit = 2;
 
 // Render Pinned Playlists
 
@@ -67,3 +67,9 @@ function renderPinnedPlaylists() {
 }
 
 renderPinnedPlaylists();
+
+$("#sidebarPinnedLimitInput").on("input", function () {
+    sidebarPinnedLimit = Number($(this).val());
+
+    renderPinnedPlaylists();
+});

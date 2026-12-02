@@ -79,8 +79,23 @@ h1, h2, h3, .fw-bold {
 
 @media (min-width: 992px) {
     #sidebar {
-        width: 240px;
+        width: 320px;
+        min-width: 240px;
+        max-width: 520px;
         flex-shrink: 0;
+    }
+
+    .sidebar-resize-handle {
+        width: 6px;
+        flex-shrink: 0;
+        cursor: col-resize;
+        background-color: transparent;
+        touch-action: none;
+    }
+
+    .sidebar-resize-handle:hover,
+    .sidebar-resize-handle:focus-visible {
+        background-color: var(--sp-green);
     }
 }
 
@@ -174,4 +189,14 @@ h1, h2, h3, .fw-bold {
     fill: #fff;
     transform: scale(1.1);
     opacity: .7;
+}
+
+/* Sidebar Playlist Artwork */
+
+.sidebar-playlist-artwork {
+    width: 96px;
+    flex-shrink: 0;
+    height: 96px;
+    background-color: var(--sp-card);
+    border-radius: 8px;
 }

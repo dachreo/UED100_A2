@@ -200,3 +200,103 @@ h1, h2, h3, .fw-bold {
     background-color: var(--sp-card);
     border-radius: 8px;
 }
+
+.sidebar-playlist-artwork.artwork-small {
+    width: 40px;
+    height: 40px;
+}
+
+.sidebar-playlist-artwork.artwork-medium {
+    width: 64px;
+    height: 64px;
+}
+
+.sidebar-playlist-artwork.artwork-large {
+    width: 96px;
+    height: 96px;
+}
+
+#customiseSidebarBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    color: var(--sp-text-muted);
+    background-color: transparent;
+    transition: background-color 0.2s, color 0.2s;
+    width: fit-content;
+    align-self: flex-end;
+}
+
+#sidebarCustomisePanel {
+    position: absolute;
+    width: 220px;
+    right: 0;
+    z-index: 1050;
+    background-color: var(--sp-card);
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    top: 100%;
+}
+
+#customiseSidebarBtn:hover {
+    background-color: var(--sp-card-hover);
+    color: white;
+}
+
+#customiseSidebarBtn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.sidebar-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    min-height: 36px;
+}
+
+.sidebar-more-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    color: var(--sp-text-muted);
+}
+
+.sidebar-more-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+@media (max-width: 767.98px) {
+    #mainPinnedList > div {
+        width: 50%;
+    }
+
+    #mainPinnedList .ratio {
+        --bs-aspect-ratio: 100%;
+    }
+}
+
+.playlist-drag-handle {
+    cursor: grab;
+    color: var(--sp-text-muted);
+    display: flex;
+    align-items: center;
+}
+
+.playlist-drag-handle:active {
+    cursor: grabbing;
+}
+
+.playlist-drag-handle:hover {
+    color: white;
+}

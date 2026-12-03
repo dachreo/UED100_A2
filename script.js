@@ -21,9 +21,23 @@ const playlists = [
     }
 ];
 
+const savedPlaylistOrder = JSON.parse(
+    localStorage.getItem("playlistOrder") || "[]"
+);
+
+savedPlaylistOrder.forEach(saved => {
+    const playlist = playlists.find(p => p.id === saved.id);
+
+    if (playlist) {
+        playlist.order = saved.order;
+    }
+});
+
 // Sidbar Display Settings
 
 let sidebarPinnedLimit = 3;
+
+let sidebarArtworkSize = localStorage.getItem("sidebarArtworkSize") || "large";
 
 let isCustomising = false;
 
@@ -54,8 +68,6 @@ function renderPinnedPlaylists() {
 
             mainPinnedList.appendChild(card);
 
-            
-
         });
 
         // Sidebar loop
@@ -73,6 +85,8 @@ function renderPinnedPlaylists() {
                
                 sidebarCard.addClass("sidebar-playlist-artwork");
 
+                sidebarCard.addClass(`artwork-${sidebarArtworkSize}`);
+
                 const sidebarName = $("<span>");
 
                 sidebarName.text(playlist.name);
@@ -83,18 +97,39 @@ function renderPinnedPlaylists() {
                 sidebarPinnedList.append(sidebarRow);
 
                 if (isCustomising) {
-                    const editButton = $("<button>");
+                    const dragHandle = $("<span>")
 
-                    editButton.attr("type", "button");
-                    editButton.addClass("btn btn-sm btn-outline-light");
-                    editButton.text("Move");
+                    .addClass ("playlist-drag-handle")
+                    .attr("aria-label", "Drag to reorder playlist")
+                    .html('<i data-lucide="grip-vertical"></i>');
 
-                    editButton.append(editbutton);
+                    sidebarRow.prepend(dragHandle);
                 }
+                lucide.createIcons();
             });
 }
 
 renderPinnedPlaylists();
+
+const sidebarSortable = Sortable.create(
+    document.querySelector("#sidebarPinnedList"),
+    {
+        animation: 150,
+        disabled: true,
+
+        onEnd: function (event) {
+            if (event.oldIndex === event.newIndex) return;
+
+            const pinnedPlaylists = playlists
+                .filter(playlist => playlist.pinned)
+                .sort((a, b) => a.order - b.order);
+
+            const movedPlaylist = pinnedPlaylists[event.oldIndex];
+
+            updatePlaylistOrder(movedPlaylist.id, event.newIndex + 1);
+        }
+    }
+);
 
 $("#sidebarPinnedLimitInput").on("input", function () {
    const inputValue = Number ($(this).val());
@@ -102,6 +137,16 @@ $("#sidebarPinnedLimitInput").on("input", function () {
    sidebarPinnedLimit = Math.max(0, Math.min(20, inputValue));
 
    $(this).val(sidebarPinnedLimit);
+
+    renderPinnedPlaylists();
+});
+
+$("#sidebarArtworkSize").val(sidebarArtworkSize);
+
+$("#sidebarArtworkSize").on("change", function() {
+    sidebarArtworkSize = $(this).val();
+
+    localStorage.setItem("sidebarArtworkSize", sidebarArtworkSize);
 
     renderPinnedPlaylists();
 });
@@ -135,6 +180,14 @@ function updatePlaylistOrder(playlistId, newOrder) {
         playlist.order = index + 1;
     });
 
+    localStorage.setItem(
+        "playlistOrder",
+        JSON.stringify(playlists.map(playlist => ({
+            id: playlist.id,
+            order: playlist.order
+        })))
+    );
+
     renderPinnedPlaylists();
 }
 
@@ -148,9 +201,12 @@ $("#customiseSidebarBtn").on("click", function () {
 
     isCustomising = isHidden;
 
-    panel.prop("hidden", !isHidden);
+    sidebarSortable.option("disabled", !isCustomising);
 
-    $(this).text(isHidden ? "Done" : "Customise");
+    console.log("Customising:", isCustomising);
+    console.log("Dragging disabled:", sidebarSortable.option("disabled"));
+
+    panel.prop("hidden", !isHidden);
 
     $(this).attr("aria-expanded", String(isHidden));
 
@@ -162,13 +218,20 @@ $("#customiseSidebarBtn").on("click", function () {
 
 const sidebarResizeHandle = document.querySelector("#sidebarResizeHandle");
 
-console.log("Resize handle:", sidebarResizeHandle);
-
-$(sidebarResizeHandle).on("pointerdown", function () {
-    console.log("DIVIDER CLICKED!");
-});
-
 let isResizing = false;
+
+    const savedSidebarWidth = localStorage.getItem("sidebarWidth");
+
+    if (savedSidebarWidth !== null) {
+        const width = Math.max(240, Math.min(520, Number(savedSidebarWidth))
+    );
+
+    if (Number.isFinite(width)) {
+        $("#sidebar").css("width", `${width}px`);
+
+        $(sidebarResizeHandle).attr("aria-valuenow", Math.round(width));
+    }
+}
 
 $(sidebarResizeHandle).on("pointerdown", function(event) {
     if (event.button !==0) return;
@@ -184,8 +247,63 @@ $(sidebarResizeHandle).on("pointermove", function(event) {
     const newWidth = Math.max(240, Math.min(520, event.clientX));
 
     $("#sidebar").css("width", `${newWidth}px`);
+
+    $(sidebarResizeHandle).attr("aria-valuenow", Math.round(newWidth));
 });
 
 $(sidebarResizeHandle).on("pointerup pointercancel", function() {
+    if (!isResizing) return;
+
     isResizing = false;
+
+    const currentWidth = $("#sidebar").outerWidth();
+
+    localStorage.setItem("sidebarWidth", currentWidth);
+
 });
+
+$(sidebarResizeHandle).on("keydown", function(event) {
+    
+    const currentWidth = $("#sidebar").outerWidth();
+
+    if (event.key === "ArrowRight") {
+        event.preventDefault();
+        
+        const newWidth = event.shiftKey ? 520: Math.min(520, currentWidth + 10);
+
+        $("#sidebar").css("width", `${newWidth}px`);
+
+         $(sidebarResizeHandle).attr("aria-valuenow", Math.round(newWidth));
+
+        localStorage.setItem("sidebarWidth", newWidth);
+
+    }
+
+    if (event.key === "ArrowLeft") {
+        event.preventDefault();
+
+        const newWidth = event.shiftKey ? 240: Math.max(240, currentWidth - 10);
+
+        $("#sidebar").css("width", `${newWidth}px`);
+
+        $(sidebarResizeHandle).attr("aria-valuenow", Math.round(newWidth));
+
+        localStorage.setItem("sidebarWidth", newWidth);
+    }
+
+});
+
+// Shortcut to focus the sidebar resize handle
+
+$(document).on("keydown", function(event) {
+    
+    if (event.altKey && event.shiftKey && event.code === "KeyL") {
+        event.preventDefault();
+
+        if ($(sidebarResizeHandle).is(":visible")) {
+            sidebarResizeHandle.focus();
+        }
+    }
+});
+
+lucide.createIcons();
